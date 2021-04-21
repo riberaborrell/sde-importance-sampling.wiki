@@ -54,7 +54,7 @@ sample not controlled trajectories and save npz file
 $ python mds/sample_nd_not_controlled.py --n 3 --alpha-i 1 --beta 4 --dt 0.01 --N 100000
 ```
 
-load already sampled metadynamics trajectories, do report and do plots
+load already sampled not controlled trajectories, do report and do plots
 ```
 $ python mds/sample_nd_not_controlled.py --n 3 --alpha-i 1 --beta 4 --dt 0.01 --N 100000 --load --do-report
 ```
@@ -78,6 +78,33 @@ mcs['traj']        # array with the positions of the first trajectory
 mcs['t_initial']   # initial computational time                                             
 mcs['t_final']     # final computational time
 ```
+
+
+## Controlled Sampling 
+### "Optimal" controlled Sampling
+sample optimal controlled trajectories (control from the hjb-solution) and save npz file
+```
+$ python mds/sample_nd_optimal_controlled.py --n 2 --alpha-i 1 --beta 1 --dt 0.001 --N 1000
+```
+
+load already sampled optimal controlled trajectories, do report and do plots
+```
+$ python mds/sample_nd_not_controlled.py --n 2 --alpha-i 1 --beta 1 --dt 0.001 --N 1000 --load --do-report
+```
+
+### controlled Sampling with the bias potential from metadynamics
+sample controlled trajectories (control from the metadynamics algorithm) and save npz file
+```
+$ python mds/sample_nd_controlled.py --n 2 --alpha-i 1 --beta 1 --dt 0.001 --N 1000
+```
+
+load already controlled trajectories, do report and do plots
+```
+$ python mds/sample_nd_controlled.py --n 2 --alpha-i 1 --beta 1 --dt 0.001 --N 1000 --load --do-report
+```
+
+
+arrays in the npz file
 
 ## SOC Problem
 
