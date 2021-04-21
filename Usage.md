@@ -89,20 +89,30 @@ $ python mds/sample_nd_optimal_controlled.py --n 2 --alpha-i 1 --beta 1 --dt 0.0
 
 load already sampled optimal controlled trajectories, do report and do plots
 ```
-$ python mds/sample_nd_not_controlled.py --n 2 --alpha-i 1 --beta 1 --dt 0.001 --N 1000 --load --do-report
+$ python mds/sample_nd_optimal_controlled.py --n 2 --alpha-i 1 --beta 1 --dt 0.001 --N 1000 --load --do-report
+```
+
+### controlled Sampling with the bias potential from metadynamics with uniform distributed gaussian ansatz
+sample controlled trajectories (control from the metadynamics algorithm) and save npz file
+```
+$ python mds/sample_nd_controlled_gaussian_ansatz.py --n 2 --alpha-i 1 --beta 1 --distributed uniform --theta meta --dt 0.001 --N 1000
+```
+
+load already controlled trajectories (control from the metadynamics algorithm), do report and do plots
+```
+$ python mds/sample_nd_controlled_gaussian_ansatz.py --n 2 --alpha-i 1 --beta 1 --distributed uniform --theta meta --dt 0.001 --N 1000 --load --do-report
 ```
 
 ### controlled Sampling with the bias potential from metadynamics
 sample controlled trajectories (control from the metadynamics algorithm) and save npz file
 ```
-$ python mds/sample_nd_controlled.py --n 2 --alpha-i 1 --beta 1 --dt 0.001 --N 1000
+$ python mds/sample_nd_controlled_gaussian_ansatz.py --n 2 --alpha-i 1 --beta 1 --distributed meta --theta meta  --dt 0.001 --N 1000
 ```
 
 load already controlled trajectories, do report and do plots
 ```
-$ python mds/sample_nd_controlled.py --n 2 --alpha-i 1 --beta 1 --dt 0.001 --N 1000 --load --do-report
+$ python mds/sample_nd_controlled_gaussian_ansatz.py --n 2 --alpha-i 1 --beta 1 --distributed meta --theta meta --dt 0.001 --N 1000 --load --do-report
 ```
-
 
 arrays in the npz file
 
