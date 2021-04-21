@@ -49,7 +49,35 @@ bias_pot['t_final']     # final computational time
 ```
 
 ## MC Sampling
+sample not controlled trajectories and save npz file
+```
+$ python mds/sample_nd_not_controlled.py --n 3 --alpha-i 1 --beta 4 --dt 0.01 --N 100000
+```
 
+load already sampled metadynamics trajectories, do report and do plots
+```
+$ python mds/sample_nd_not_controlled.py --n 3 --alpha-i 1 --beta 4 --dt 0.01 --N 100000 --load --do-report
+```
+
+arrays in the npz file
+```
+mcs['seed']        # seed used                                                         
+mcs['xzero']       # initial position of the trajectories                                            
+mcs['dt']          # Euler Marujama time discretization                    
+mcs['k_lim']       # limit number of time steps for the trajectories                   
+mcs['N_arrived']   # boolean array with flags saying if the trajectories hit the target set  
+mcs['first_fht']   # first hitting time of the first trajectory                                                   
+mcs['last_fht']    # first hitting time of the last trajectory        
+mcs['mean_fht']    # sample mean of the first hitting time of each trajectory         
+mcs['var_fht']     # sample variance of the first hitting time of each trajectory                                                 
+mcs['re_fht']      # sample relative error of the first hitting time of each trajectory                                                    
+mcs['mean_I']      # sample mean of the quantity of interest I                                                    
+mcs['var_I']       # sample variance of the quantity of interest I                                                        
+mcs['re_I']        # sample relative error of the quantity of interest I                                               
+mcs['traj']        # array with the positions of the first trajectory                                                     
+mcs['t_initial']   # initial computational time                                             
+mcs['t_final']     # final computational time
+```
 
 ## SOC Problem
 
