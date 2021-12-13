@@ -1,22 +1,41 @@
 ## Module structure
 
+## Monte Carlo Sampling
+sample not controlled trajectories
+```
+python src/sde_importance_sampling/sample_not_controlled.py \
+  --n 3 \
+  --alpha-i 1. \
+  --beta 1. \
+  --dt 0.01 \
+  --N 1000 
+```
 
 ## HJB-solution
-compute hjb solution: solve bvp and save npz file
+compute hjb solution
 ```
-python src/sde_importance_sampling/compute_hjb_solution.py --n 2 --alpha-i 1 --beta 2 --h-hjb 0.005
+python src/sde_importance_sampling/compute_hjb_solution.py \
+  --n 2 \
+  --alpha-i 5. \
+  --beta 1. \
+  --h-hjb 0.005
 ```
 
 ## Metadynamics algorithm
 sample metadynamics trajectories
 ```
-python src/sde_importance_sampling/sample_metadynamics.py --n 4 --alpha-i 5 --beta 1 --meta-type cum --weights-type const --omega-0 1. --dt-meta 0.01 --N-meta 1 --sigma-i-meta 0.5 --k-meta 100 --seed 2
-```
-             
-## MC Sampling
-sample not controlled trajectories
-```
-python src/sde_importance_sampling/sample_not_controlled.py --n 3 --dt 0.01 --N 100000 
+python src/sde_importance_sampling/sample_metadynamics.py \
+  --n 4 \
+  --alpha-i 5. \
+  --beta 1. \
+  --meta-type cum \
+  --weights-type const \
+  --omega-0 1. \
+  --dt-meta 0.01 \
+  --N-meta 1 \
+  --sigma-i-meta 0.5 \
+  --k-meta 100 \
+  --seed 1
 ```
 
 
@@ -25,20 +44,46 @@ python src/sde_importance_sampling/sample_not_controlled.py --n 3 --dt 0.01 --N 
 ### "Optimal" controlled Sampling
 sample optimal controlled trajectories (control from the hjb-solution)
 ```
-python src/sde_importance_sampling/sample_optimal_controlled.py --n 2 h-hjb 0.005 --dt 0.001 --N 1000
+python src/sde_importance_sampling/sample_optimal_controlled.py \
+  --n 2 \
+  --alpha-i 5. \
+  --beta 1. \
+  --h-hjb 0.005 \
+  --dt 0.01 \
+  --N 1000
 ```
 
 ### controlled Sampling with the bias potential from metadynamics with uniform distributed gaussian ansatz
 sample controlled trajectories (control from the metadynamics algorithm)
 ```
-python src/sde_importance_sampling/sample_controlled_gaussian_ansatz.py --n 2 --distributed uniform --theta meta --dt 0.01 --N 1000
+python src/sde_importance_sampling/sample_meta_controlled.py \
+  --n 2 \
+  --alpha-i 5. \
+  --beta 1. \
+  --meta-type cum \
+  --weights-type const \
+  --omega-0 1. \
+  --dt-meta 0.01 \
+  --N-meta 1 \
+  --sigma-i-meta 0.5 \
+  --k-meta 100 \
+  --seed 1 \
+  --distributed uniform \
+  --theta meta \
+  --dt 0.01 \
+  --N 1000
 ```
 
 ### controlled Sampling with the bias potential from metadynamics
 sample controlled trajectories (control from the metadynamics algorithm)
 ```
 # sample and save npz file
-python src/sde_importance_sampling/sample_controlled_gaussian_ansatz.py --n 2 --distributed meta --theta meta  --dt 0.001 --N 1000
+python src/sde_importance_sampling/sample_meta_controlled.py \
+  --n 2 \
+  --distributed meta \
+  --theta meta \
+  --dt 0.01 \
+  --N 1000
 ```
 
 ## Reduced SOC Problem
