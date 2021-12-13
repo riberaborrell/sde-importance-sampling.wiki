@@ -53,11 +53,11 @@ python src/sde_importance_sampling/sample_optimal_controlled.py \
   --N 1000
 ```
 
-### controlled Sampling with the bias potential from metadynamics with uniform distributed gaussian ansatz
+### controlled Sampling with the bias potential from metadynamics. Control represented with uniform distributed gaussian gradients.
 sample controlled trajectories (control from the metadynamics algorithm)
 ```
 python src/sde_importance_sampling/sample_meta_controlled.py \
-  --n 2 \
+  --n 1 \
   --alpha-i 5. \
   --beta 1. \
   --meta-type cum \
@@ -74,45 +74,169 @@ python src/sde_importance_sampling/sample_meta_controlled.py \
   --N 1000
 ```
 
-### controlled Sampling with the bias potential from metadynamics
+### controlled Sampling with the bias potential from metadynamics. Control represented by feed-forward NN.
 sample controlled trajectories (control from the metadynamics algorithm)
 ```
 # sample and save npz file
-python src/sde_importance_sampling/sample_meta_controlled.py \
-  --n 2 \
+python src/sde_importance_sampling/sample_meta_controlled_nn.py \
+  --n 1 \
+  --alpha-i 5. \
+  --beta 1. \
+  --meta-type cum \
+  --weights-type const \
+  --omega-0-meta 1. \
+  --dt-meta 0.01 \
+  --k-meta 100 \
+  --N-meta 1 \
+  --dt 0.01 \
+  --N 1000 \
+  --d-layers 30 30 \
+  --activation tanh \
   --distributed meta \
   --theta meta \
   --dt 0.01 \
   --N 1000
 ```
 
-## Reduced SOC Problem
-### SGD with constant learning rate, ipa gradient estimator and control represented by Gaussian gradients
-- gaussian ansatz unifromly distributed along the domain
+## Reduced SOC Problem. IPA inexact gradient estimator.
+### Control represented by Gaussian gradients. SGD with constant learning rate
+- with null initial bias potential
 ```
-# with null initial bias potential
-python src/sde_importance_sampling/sample_sgd_ipa_gaussian_ansatz.py --n 1 --sigma-i 0.5 --m-i 30 --distributed uniform --theta-init null --N-gd 1000 --lr 0.1 --iterations-lim 50
-
-# with initial bias potential fitted from the metadynamics algorithm
-python src/sde_importance_sampling/sample_sgd_ipa_gaussian_ansatz.py --n 1 --sigma-i 0.5 --m-i 30 --distributed uniform --theta-init meta --N-gd 1000 --lr 0.1 --iterations-lim 50
-```
-
-- gaussian ansatz distributed along a metadynamics trajectory
-```
-# with null initial bias potential
-python src/sde_importance_sampling/sample_sgd_ipa_gaussian_ansatz.py --n 1 --distributed meta --theta-init null --N-gd 1000 --lr 0.1 --iterations-lim 50
-
-# with initial bias potential fitted from the metadynamics algorithm
-python src/sde_importance_sampling/sample_sgd_ipa_gaussian_ansatz.py --n 1 --distributed meta --theta-init meta --N-gd 1000 --lr 0.1 --iterations-lim 50
+python src/sde_importance_sampling/sample_sgd_ipa_gaussian_ansatz.py \
+  --n 1 \
+  --alpha-i 1. \
+  --beta 0.5 \
+  --distributed uniform \
+  --sigma-i 0.5 \
+  --m-i 50 \
+  --theta null \
+  --dt 0.01 \
+  --N 1000 \
+  --lr 0.01 \
+  --n-iterations-lim 10
 ```
 
-### Adam, ipa loss and control parametrized by a feed-forward NN
-feed-forward nn initialized with random coefficients
+- with initial bias potential fitted from the metadynamics algorithm
 ```
-python src/sde_importance_sampling/sample_sgd_feed_forward_nn.py --n 2 --hidden-layer-dim 50 --theta random --dt 0.01 --N 1000 --lr 0.01 --iterations-lim 500 
+python src/sde_importance_sampling/sample_sgd_ipa_gaussian_ansatz.py \
+  --n 1 \
+  --alpha-i 1. \
+  --beta 0.5 \
+  --distributed uniform \
+  --sigma-i 0.5 \
+  --m-i 50 \
+  --theta meta \
+  --meta-type cum \
+  --weights-type const \
+  --omega-0-meta 1. \
+  --dt-meta 0.01 \
+  --k-meta 100 \
+  --N-meta 1 \
+  --dt 0.01 \
+  --N 1000 \
+  --lr 0.01 \
+  --n-iterations-lim 10
 ```
 
+### Control represented by Gaussian Ansatz NN model. SGD with constant learning rate or Adam
+- nn initialized with random coefficients
 ```
-two layer nn initialized with coefficients fitted from the metadynamics bias potential
-python src/sde_importance_sampling/sample_sgd_feed_forward_nn.py --n 2 --hidden-layer-dim 50 --theta random --dt 0.01 --N-gd 1000 --lr 0.01 --iterations-lim 500 
+python src/sde_importance_sampling/sample_sgd_gaussian_ansatz_nn.py \
+  --n 1 \
+  --alpha-i 1. \
+  --beta 1. \
+  --theta random \
+  --dt 0.01 \
+  --N 1000 \
+  --optimizer sgd \
+  --lr 0.01 \
+  --n-iterations-lim 10 \
+  --seed 1
+```
+
+- nn initialized with coefficients trained such that the control is zero in the whole domain
+```
+python src/sde_importance_sampling/sample_sgd_gaussian_ansatz_nn.py \
+  --n 1 \
+  --alpha-i 1. \
+  --beta 1. \
+  --theta null \
+  --d-layers 30 30 \
+  --activation tanh \
+  --dt 0.01 \
+  --N 1000 \
+  --optimizer sgd \
+  --lr 0.01 \
+  --n-iterations-lim 10 \
+  --seed 1
+```
+
+- nn initialized with coefficients trained such that the control is the meta controlled
+```
+python src/sde_importance_sampling/sample_sgd_gaussian_ansatz_nn.py \
+  --n 1 \
+  --alpha-i 1. \
+  --beta 1. \
+  --theta meta \
+  --d-layers 30 30 \
+  --activation tanh \
+  --dt 0.01 \
+  --N 1000 \
+  --optimizer sgd \
+  --lr 0.01 \
+  --n-iterations-lim 10 \
+  --seed 1
+```
+
+
+### Control represented by feed-forward NN. SGD with constant learning rate
+- nn initialized with random coefficients
+```
+python src/sde_importance_sampling/sample_sgd_feed_forward_nn.py \
+  --n 1 \
+  --alpha-i 1. \
+  --beta 1. \
+  --theta random \
+  --d-layers 30 30 \
+  --activation tanh \
+  --dt 0.01 \
+  --N 1000 \
+  --optimizer sgd \
+  --lr 0.01 \
+  --n-iterations-lim 10 \
+  --seed 1
+```
+
+- nn initialized with coefficients trained such that the control is zero in the whole domain
+```
+python src/sde_importance_sampling/sample_sgd_feed_forward_nn.py \
+  --n 1 \
+  --alpha-i 1. \
+  --beta 1. \
+  --theta null \
+  --d-layers 30 30 \
+  --activation tanh \
+  --dt 0.01 \
+  --N 1000 \
+  --optimizer sgd \
+  --lr 0.01 \
+  --n-iterations-lim 10 \
+  --seed 1
+```
+
+- nn initialized with coefficients trained such that the control is the meta controlled
+```
+python src/sde_importance_sampling/sample_sgd_feed_forward_nn.py \
+  --n 1 \
+  --alpha-i 1. \
+  --beta 1. \
+  --theta meta \
+  --d-layers 30 30 \
+  --activation tanh \
+  --dt 0.01 \
+  --N 1000 \
+  --optimizer sgd \
+  --lr 0.01 \
+  --n-iterations-lim 10 \
+  --seed 1
 ```
