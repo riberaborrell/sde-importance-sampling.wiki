@@ -16,11 +16,10 @@ arrays in the npz file
 hjb_sol['domain_h']    # discretized domain
 hjb_sol['Nx']          # tuple with the number of nodes per array
 hjb_sol['Nh']          # total number of nodes
-hjb_sol['Psi']         # psi at the discretized domain
-hjb_sol['F']           # Free energy at the discretized domain
+hjb_sol['psi']         # psi at the discretized domain
+hjb_sol['value_f']     # value function at the discretized domain
 hjb_sol['u_opt']       # control at the discretized domain
-hjb_sol['t_initial']   # initial computational time
-hjb_sol['t_final']     # final computational time
+hjb_sol['ct']          # computational time
 ```
 
 
