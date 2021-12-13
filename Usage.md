@@ -5,10 +5,10 @@
 compute hjb solution
 ```
 # solve bvp and save npz file
-$ python mds/compute_nd_hjb_solution.py --n 2 --alpha-i 1 --beta 2 --h-hjb 0.005
+$ python src/sde_importance_sampling/compute_hjb_solution.py --n 2 --alpha-i 1 --beta 2 --h-hjb 0.005
 
-# load already computed hjb solution, do report and do plots
-$ python mds/compute_nd_hjb_solution.py --n 2 --alpha-i 1 --beta 2 --h-hjb 0.005 --load --do-report --do-plots
+# load already computed hjb solution, do report
+$ python src/sde_importance_sampling/compute_hjb_solution.py --n 2 --alpha-i 1 --beta 2 --h-hjb 0.005 --load --do-report
 ```
 
 arrays in the npz file
