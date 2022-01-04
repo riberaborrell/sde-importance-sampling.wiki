@@ -22,4 +22,8 @@ pytest --durations=0
 
 # print stdout in tests (disable all capturing)
 pytest -s
+
+# skip test by adding decorator in the test definition
+@pytest.mark.skip(reason="no way of currently testing this")
+test_foo
 ```
