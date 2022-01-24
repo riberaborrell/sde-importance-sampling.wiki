@@ -15,7 +15,7 @@ pytest
 pytest tests/test_foo.py
 
 # run a specific test from the test_foo.py module
-pytest tests/test_foo.py::TestBar::test_foo_bar.py
+pytest tests/test_foo.py::TestBar::test_foo_bar
 
 # print test executing times
 pytest --durations=0
